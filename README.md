@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="/.github/banner_dark.png">
   <source media="(prefers-color-scheme: light)" srcset="/.github/banner_light.png">
-  <img style="width:100%;" alt="The LiveKit icon, the name of the repository and some sample code in the background." src="https://raw.githubusercontent.com/livekit/agents/main/.github/banner_light.png">
+  <img style="width:100%;" alt="LiveKit 图标、仓库名称与背景示例代码" src="https://raw.githubusercontent.com/livekit/agents/main/.github/banner_light.png">
 </picture>
 
 <!--END_BANNER_IMAGE-->
@@ -18,66 +18,64 @@
 
 <br />
 
-Looking for the JS/TS library? Check out [AgentsJS](https://github.com/livekit/agents-js)
+需要 JS/TS 版本？请查看 [AgentsJS](https://github.com/livekit/agents-js)
 
-## What is Agents?
+## Agents 是什么？
 
 <!--BEGIN_DESCRIPTION-->
 
-The Agent Framework is designed for building realtime, programmable participants
-that run on servers. Use it to create conversational, multi-modal voice
-agents that can see, hear, and understand.
+Agent 框架用于在服务器上构建**实时、可编程**的参与者。借助它可以打造多模态语音 Agent，能够**看、听、理解**并完成对话。
 
 <!--END_DESCRIPTION-->
 
-## Features
+## 特性
 
-- **Flexible integrations**: A comprehensive ecosystem to mix and match the right STT, LLM, TTS, and Realtime API to suit your use case.
-- **Integrated job scheduling**: Built-in task scheduling and distribution with [dispatch APIs](https://docs.livekit.io/agents/build/dispatch/) to connect end users to agents.
-- **Extensive WebRTC clients**: Build client applications using LiveKit's open-source SDK ecosystem, supporting all major platforms.
-- **Telephony integration**: Works seamlessly with LiveKit's [telephony stack](https://docs.livekit.io/sip/), allowing your agent to make calls to or receive calls from phones.
-- **Exchange data with clients**: Use [RPCs](https://docs.livekit.io/home/client/data/rpc/) and other [Data APIs](https://docs.livekit.io/home/client/data/) to seamlessly exchange data with clients.
-- **Semantic turn detection**: Uses a transformer model to detect when a user is done with their turn, helps to reduce interruptions.
-- **MCP support**: Native support for MCP. Integrate tools provided by MCP servers with one loc.
-- **Builtin test framework**: Write tests and use judges to ensure your agent is performing as expected.
-- **Open-source**: Fully open-source, allowing you to run the entire stack on your own servers, including [LiveKit server](https://github.com/livekit/livekit), one of the most widely used WebRTC media servers.
+- **灵活集成**：完善的生态，可按场景组合 STT、LLM、TTS 与 Realtime API。
+- **内置任务调度**：内置任务调度与分发，配合 [Dispatch API](https://docs.livekit.io/agents/build/dispatch/) 将终端用户接入 Agent。
+- **丰富的 WebRTC 客户端**：基于 LiveKit 开源 SDK，覆盖主流平台。
+- **电话集成**：与 LiveKit [电话能力](https://docs.livekit.io/sip/) 无缝配合，支持 Agent 主叫/被叫。
+- **与客户端交换数据**：通过 [RPC](https://docs.livekit.io/home/client/data/rpc/) 及其他 [数据 API](https://docs.livekit.io/home/client/data/) 与客户端同步数据。
+- **语义轮次检测**：使用 Transformer 判断用户是否说完一轮，减少抢话。
+- **MCP 支持**：原生支持 MCP，可便捷接入 MCP 服务器提供的工具。
+- **内置测试框架**：编写测试并结合 judge，保障 Agent 行为符合预期。
+- **开源**：全栈可自建，包括广泛使用的 WebRTC 媒体服务器 [LiveKit Server](https://github.com/livekit/livekit)。
 
-## Installation
+## 安装
 
-To install the core Agents library, along with plugins for popular model providers:
+安装核心 Agents 库及常用模型厂商插件：
 
 ```bash
 pip install "livekit-agents[openai,silero,deepgram,cartesia,turn-detector]~=1.4"
 ```
 
-## Docs and guides
+## 文档与指南
 
-Documentation on the framework and how to use it can be found [here](https://docs.livekit.io/agents/)
+框架说明与使用方式见[官方文档](https://docs.livekit.io/agents/)。
 
-### Building with AI coding agents
+### 使用 AI 编程助手开发
 
-If you're using an AI coding assistant to build with LiveKit Agents, we recommend the following setup for the best results:
+若使用 AI 编程助手基于 LiveKit Agents 开发，建议如下配置：
 
-1. **Install the [LiveKit Docs MCP server](https://docs.livekit.io/mcp)** — Gives your coding agent access to up-to-date LiveKit documentation, code search across LiveKit repositories, and working examples.
+1. **安装 [LiveKit 文档 MCP 服务](https://docs.livekit.io/mcp)** — 为编程助手提供最新 LiveKit 文档、跨仓库代码检索与可运行示例。
 
-2. **Install the [LiveKit Agent Skill](https://github.com/livekit/agent-skills)** — Provides your coding agent with architectural guidance and best practices for building voice AI applications, including workflow design, handoffs, tasks, and testing patterns.
+2. **安装 [LiveKit Agent Skill](https://github.com/livekit/agent-skills)** — 提供架构建议与语音 AI 最佳实践，涵盖工作流、交接、任务与测试模式。
 
    ```shell
    npx skills add livekit/agent-skills --skill livekit-agents
    ```
 
-The Agent Skill works best alongside the MCP server: the skill teaches your agent *how to approach* building with LiveKit, while the MCP server provides the *current API details* to implement it correctly.
+Agent Skill 与 MCP 配合最佳：Skill 侧重**如何设计与搭建**，MCP 提供**当前 API 细节**以便正确实现。
 
-## Core concepts
+## 核心概念
 
-- Agent: An LLM-based application with defined instructions.
-- AgentSession: A container for agents that manages interactions with end users.
-- entrypoint: The starting point for an interactive session, similar to a request handler in a web server.
-- AgentServer: The main process that coordinates job scheduling and launches agents for user sessions.
+- **Agent**：带明确指令、基于 LLM 的应用。
+- **AgentSession**：容纳 Agent 的容器，管理与终端用户的交互。
+- **entrypoint**：交互会话的入口，类似 Web 服务中的请求处理函数。
+- **AgentServer**：主进程，负责任务调度并为用户会话启动 Agent。
 
-## Usage
+## 用法
 
-### Simple voice agent
+### 简单语音 Agent
 
 ---
 
@@ -137,17 +135,17 @@ if __name__ == "__main__":
     cli.run_app(server)
 ```
 
-You'll need the following environment variables for this example:
+运行上述示例需要配置环境变量：
 
 - LIVEKIT_URL
 - LIVEKIT_API_KEY
 - LIVEKIT_API_SECRET
 
-### Multi-agent handoff
+### 多 Agent 交接
 
 ---
 
-This code snippet is abbreviated. For the full example, see [multi_agent.py](examples/voice_agents/multi_agent.py)
+下列代码为节选，完整示例见 [multi_agent.py](examples/voice_agents/multi_agent.py)
 
 ```python
 ...
@@ -214,9 +212,9 @@ async def entrypoint(ctx: JobContext):
 ...
 ```
 
-### Testing
+### 测试
 
-Automated tests are essential for building reliable agents, especially with the non-deterministic behavior of LLMs. LiveKit Agents include native test integration to help you create dependable agents.
+自动化测试对构建可靠 Agent 至关重要，尤其是 LLM 行为非确定时。LiveKit Agents 提供原生测试集成，便于编写稳定用例。
 
 ```python
 @pytest.mark.asyncio
@@ -238,194 +236,194 @@ async def test_no_availability() -> None:
 
 ```
 
-## Examples
+## 示例
 
-For more examples and detailed setup instructions, see the [examples directory](examples/). For even more examples, see the [python-agents-examples](https://github.com/livekit-examples/python-agents-examples) repository.
+更多示例与详细配置见 [examples 目录](examples/)。另有仓库 [python-agents-examples](https://github.com/livekit-examples/python-agents-examples)。
 
 <table>
 <tr>
 <td width="50%">
-<h3>🎙️ Starter Agent</h3>
-<p>A starter agent optimized for voice conversations.</p>
+<h3>🎙️ 入门 Agent</h3>
+<p>面向语音对话优化的入门示例。</p>
 <p>
-<a href="examples/voice_agents/basic_agent.py">Code</a>
+<a href="examples/voice_agents/basic_agent.py">代码</a>
 </p>
 </td>
 <td width="50%">
-<h3>🔄 Multi-user push to talk</h3>
-<p>Responds to multiple users in the room via push-to-talk.</p>
+<h3>🔄 多用户按键说话</h3>
+<p>房间内多用户通过按键说话，Agent 分别响应。</p>
 <p>
-<a href="examples/voice_agents/push_to_talk.py">Code</a>
-</p>
-</td>
-</tr>
-
-<tr>
-<td width="50%">
-<h3>🎵 Background audio</h3>
-<p>Background ambient and thinking audio to improve realism.</p>
-<p>
-<a href="examples/voice_agents/background_audio.py">Code</a>
-</p>
-</td>
-<td width="50%">
-<h3>🛠️ Dynamic tool creation</h3>
-<p>Creating function tools dynamically.</p>
-<p>
-<a href="examples/voice_agents/dynamic_tool_creation.py">Code</a>
+<a href="examples/voice_agents/push_to_talk.py">代码</a>
 </p>
 </td>
 </tr>
 
 <tr>
 <td width="50%">
-<h3>☎️ Outbound caller</h3>
-<p>Agent that makes outbound phone calls</p>
+<h3>🎵 背景音</h3>
+<p>环境音与「思考中」音效，增强真实感。</p>
 <p>
-<a href="https://github.com/livekit-examples/outbound-caller-python">Code</a>
+<a href="examples/voice_agents/background_audio.py">代码</a>
 </p>
 </td>
 <td width="50%">
-<h3>📋 Structured output</h3>
-<p>Using structured output from LLM to guide TTS tone.</p>
+<h3>🛠️ 动态创建工具</h3>
+<p>运行时动态创建 function tool。</p>
 <p>
-<a href="examples/voice_agents/structured_output.py">Code</a>
-</p>
-</td>
-</tr>
-
-<tr>
-<td width="50%">
-<h3>🔌 MCP support</h3>
-<p>Use tools from MCP servers</p>
-<p>
-<a href="examples/voice_agents/mcp">Code</a>
-</p>
-</td>
-<td width="50%">
-<h3>💬 Text-only agent</h3>
-<p>Skip voice altogether and use the same code for text-only integrations</p>
-<p>
-<a href="examples/other/text_only.py">Code</a>
+<a href="examples/voice_agents/dynamic_tool_creation.py">代码</a>
 </p>
 </td>
 </tr>
 
 <tr>
 <td width="50%">
-<h3>📝 Multi-user transcriber</h3>
-<p>Produce transcriptions from all users in the room</p>
+<h3>☎️ 外呼</h3>
+<p>主动外拨电话的 Agent</p>
 <p>
-<a href="examples/other/transcription/multi-user-transcriber.py">Code</a>
+<a href="https://github.com/livekit-examples/outbound-caller-python">代码</a>
 </p>
 </td>
 <td width="50%">
-<h3>🎥 Video avatars</h3>
-<p>Add an AI avatar with Tavus, Hedra, Bithuman, LemonSlice, and more</p>
+<h3>📋 结构化输出</h3>
+<p>利用 LLM 结构化输出引导 TTS 语气。</p>
 <p>
-<a href="examples/avatar_agents/">Code</a>
+<a href="examples/voice_agents/structured_output.py">代码</a>
 </p>
 </td>
 </tr>
 
 <tr>
 <td width="50%">
-<h3>🍽️ Restaurant ordering and reservations</h3>
-<p>Full example of an agent that handles calls for a restaurant.</p>
+<h3>🔌 MCP 支持</h3>
+<p>使用 MCP 服务器提供的工具</p>
 <p>
-<a href="examples/voice_agents/restaurant_agent.py">Code</a>
+<a href="examples/voice_agents/mcp">代码</a>
 </p>
 </td>
 <td width="50%">
-<h3>👁️ Gemini Live vision</h3>
-<p>Full example (including iOS app) of Gemini Live agent that can see.</p>
+<h3>💬 纯文本 Agent</h3>
+<p>无需语音，同一套代码可做纯文本集成</p>
 <p>
-<a href="https://github.com/livekit-examples/vision-demo">Code</a>
+<a href="examples/other/text_only.py">代码</a>
+</p>
+</td>
+</tr>
+
+<tr>
+<td width="50%">
+<h3>📝 多用户转写</h3>
+<p>为房间内所有用户生成转写</p>
+<p>
+<a href="examples/other/transcription/multi-user-transcriber.py">代码</a>
+</p>
+</td>
+<td width="50%">
+<h3>🎥 视频虚拟形象</h3>
+<p>接入 Tavus、Hedra、Bithuman、LemonSlice 等 AI 形象</p>
+<p>
+<a href="examples/avatar_agents/">代码</a>
+</p>
+</td>
+</tr>
+
+<tr>
+<td width="50%">
+<h3>🍽️ 餐厅点餐与订位</h3>
+<p>完整示例：处理餐厅来电的 Agent。</p>
+<p>
+<a href="examples/voice_agents/restaurant_agent.py">代码</a>
+</p>
+</td>
+<td width="50%">
+<h3>👁️ Gemini Live 视觉</h3>
+<p>完整示例（含 iOS）：具备视觉能力的 Gemini Live Agent。</p>
+<p>
+<a href="https://github.com/livekit-examples/vision-demo">代码</a>
 </p>
 </td>
 </tr>
 
 </table>
 
-## Running your agent
+## 运行 Agent
 
-### Testing in terminal
+### 在终端中测试
 
 ```shell
 python myagent.py console
 ```
 
-Runs your agent in terminal mode, enabling local audio input and output for testing.
-This mode doesn't require external servers or dependencies and is useful for quickly validating behavior.
+在终端模式下运行 Agent，使用本机麦克风与扬声器，便于快速验证行为。  
+该模式不依赖外部服务，适合本地调试。
 
-### Developing with LiveKit clients
+### 配合 LiveKit 客户端开发
 
 ```shell
 python myagent.py dev
 ```
 
-Starts the agent server and enables hot reloading when files change. This mode allows each process to host multiple concurrent agents efficiently.
+启动 Agent 服务进程，并在文件变更时热重载；单进程可高效承载多路并发 Agent。
 
-The agent connects to LiveKit Cloud or your self-hosted server. Set the following environment variables:
+Agent 会连接 LiveKit Cloud 或自建服务器，需设置：
+
 - LIVEKIT_URL
 - LIVEKIT_API_KEY
 - LIVEKIT_API_SECRET
 
-You can connect using any LiveKit client SDK or telephony integration.
-To get started quickly, try the [Agents Playground](https://agents-playground.livekit.io/).
+可使用任意 LiveKit 客户端 SDK 或电话集成接入。快速体验可使用 [Agents Playground](https://agents-playground.livekit.io/)。
 
-### Running for production
+### 生产环境运行
 
 ```shell
 python myagent.py start
 ```
 
-Runs the agent with production-ready optimizations.
+以适合生产的配置运行 Agent。
 
-## Contributing
+## 参与贡献
 
-The Agents framework is under active development in a rapidly evolving field. We welcome and appreciate contributions of any kind, be it feedback, bugfixes, features, new plugins and tools, or better documentation. You can file issues under this repo, open a PR, or chat with us in the [LiveKit community](https://docs.livekit.io/intro/community/).
+Agents 框架处于快速迭代领域，我们欢迎各类贡献：反馈、修 Bug、功能、新插件与工具、或文档改进。可在本仓库提 Issue、开 PR，或在 [LiveKit 社区](https://docs.livekit.io/intro/community/) 交流。
 
-### Development setup
+### 开发环境
 
-This project uses [uv](https://docs.astral.sh/uv/) for package management. To install dependencies for development:
+本项目使用 [uv](https://docs.astral.sh/uv/) 管理依赖，开发安装：
 
 ```shell
 uv sync --all-extras --dev
 ```
 
-### Examples
+### 示例
 
-This project includes many examples in the [`examples`](examples/) directory. To run them, create the file `examples/.env` with credentials for LiveKit Server and any necessary model providers (see `examples/.env.example`), then run:
+[`examples`](examples/) 目录包含大量示例。运行前在 `examples/.env` 中配置 LiveKit 与各模型厂商凭证（参考 `examples/.env.example`），然后执行：
 
 ```shell
 uv run examples/voice_agents/basic_agent.py dev
 ```
 
-For more information, see the [examples README](examples/README.md).
+详见 [examples README](examples/README.md)。
 
-### Tests
+### 测试
 
-Unit tests are in the `tests` directory and can be run with:
+单元测试位于 `tests` 目录：
 
 ```shell
 uv run pytest tests/test_tools.py
 ```
 
-Integration tests for each plugin require various API credentials and run automatically in GitHub CI for PRs submitted by project maintainers. See the [tests workflow](.github/workflows/tests.yml) for details.
+各插件的集成测试需要不同 API 密钥，在 GitHub CI 中针对维护者提交的 PR 自动运行，细节见 [tests 工作流](.github/workflows/tests.yml)。
 
-### Formatting
+### 代码格式
 
-This project uses [ruff](https://github.com/astral-sh/ruff) for formatting and linting:
+使用 [ruff](https://github.com/astral-sh/ruff) 格式化与检查：
 
 ```shell
 uv run ruff format
 uv run ruff check --fix
 ```
 
-### Documentation
+### 文档
 
-To generate docs locally with [pdoc](https://github.com/pdoc3/pdoc):
+使用 [pdoc](https://github.com/pdoc3/pdoc) 在本地生成文档：
 
 ```shell
 uv sync --all-extras --group docs
@@ -434,16 +432,16 @@ uv run --active pdoc --skip-errors --html --output-dir=docs livekit
 
 <!--BEGIN_REPO_NAV-->
 <br/><table>
-<thead><tr><th colspan="2">LiveKit Ecosystem</th></tr></thead>
+<thead><tr><th colspan="2">LiveKit 生态</th></tr></thead>
 <tbody>
-<tr><td>Agents SDKs</td><td><b>Python</b> · <a href="https://github.com/livekit/agents-js">Node.js</a></td></tr><tr></tr>
-<tr><td>LiveKit SDKs</td><td><a href="https://github.com/livekit/client-sdk-js">Browser</a> · <a href="https://github.com/livekit/client-sdk-swift">Swift</a> · <a href="https://github.com/livekit/client-sdk-android">Android</a> · <a href="https://github.com/livekit/client-sdk-flutter">Flutter</a> · <a href="https://github.com/livekit/client-sdk-react-native">React Native</a> · <a href="https://github.com/livekit/rust-sdks">Rust</a> · <a href="https://github.com/livekit/node-sdks">Node.js</a> · <a href="https://github.com/livekit/python-sdks">Python</a> · <a href="https://github.com/livekit/client-sdk-unity">Unity</a> · <a href="https://github.com/livekit/client-sdk-unity-web">Unity (WebGL)</a> · <a href="https://github.com/livekit/client-sdk-esp32">ESP32</a> · <a href="https://github.com/livekit/client-sdk-cpp">C++</a></td></tr><tr></tr>
-<tr><td>Starter Apps</td><td><a href="https://github.com/livekit-examples/agent-starter-python">Python Agent</a> · <a href="https://github.com/livekit-examples/agent-starter-node">TypeScript Agent</a> · <a href="https://github.com/livekit-examples/agent-starter-react">React App</a> · <a href="https://github.com/livekit-examples/agent-starter-swift">SwiftUI App</a> · <a href="https://github.com/livekit-examples/agent-starter-android">Android App</a> · <a href="https://github.com/livekit-examples/agent-starter-flutter">Flutter App</a> · <a href="https://github.com/livekit-examples/agent-starter-react-native">React Native App</a> · <a href="https://github.com/livekit-examples/agent-starter-embed">Web Embed</a></td></tr><tr></tr>
-<tr><td>UI Components</td><td><a href="https://github.com/livekit/components-js">React</a> · <a href="https://github.com/livekit/components-android">Android Compose</a> · <a href="https://github.com/livekit/components-swift">SwiftUI</a> · <a href="https://github.com/livekit/components-flutter">Flutter</a></td></tr><tr></tr>
-<tr><td>Server APIs</td><td><a href="https://github.com/livekit/node-sdks">Node.js</a> · <a href="https://github.com/livekit/server-sdk-go">Golang</a> · <a href="https://github.com/livekit/server-sdk-ruby">Ruby</a> · <a href="https://github.com/livekit/server-sdk-kotlin">Java/Kotlin</a> · <a href="https://github.com/livekit/python-sdks">Python</a> · <a href="https://github.com/livekit/rust-sdks">Rust</a> · <a href="https://github.com/agence104/livekit-server-sdk-php">PHP (community)</a> · <a href="https://github.com/pabloFuente/livekit-server-sdk-dotnet">.NET (community)</a></td></tr><tr></tr>
-<tr><td>Resources</td><td><a href="https://docs.livekit.io">Docs</a> · <a href="https://docs.livekit.io/mcp">Docs MCP Server</a> · <a href="https://github.com/livekit/livekit-cli">CLI</a> · <a href="https://cloud.livekit.io">LiveKit Cloud</a></td></tr><tr></tr>
-<tr><td>LiveKit Server OSS</td><td><a href="https://github.com/livekit/livekit">LiveKit server</a> · <a href="https://github.com/livekit/egress">Egress</a> · <a href="https://github.com/livekit/ingress">Ingress</a> · <a href="https://github.com/livekit/sip">SIP</a></td></tr><tr></tr>
-<tr><td>Community</td><td><a href="https://community.livekit.io">Developer Community</a> · <a href="https://livekit.io/join-slack">Slack</a> · <a href="https://x.com/livekit">X</a> · <a href="https://www.youtube.com/@livekit_io">YouTube</a></td></tr>
+<tr><td>Agents SDK</td><td><b>Python</b> · <a href="https://github.com/livekit/agents-js">Node.js</a></td></tr><tr></tr>
+<tr><td>LiveKit SDK</td><td><a href="https://github.com/livekit/client-sdk-js">Browser</a> · <a href="https://github.com/livekit/client-sdk-swift">Swift</a> · <a href="https://github.com/livekit/client-sdk-android">Android</a> · <a href="https://github.com/livekit/client-sdk-flutter">Flutter</a> · <a href="https://github.com/livekit/client-sdk-react-native">React Native</a> · <a href="https://github.com/livekit/rust-sdks">Rust</a> · <a href="https://github.com/livekit/node-sdks">Node.js</a> · <a href="https://github.com/livekit/python-sdks">Python</a> · <a href="https://github.com/livekit/client-sdk-unity">Unity</a> · <a href="https://github.com/livekit/client-sdk-unity-web">Unity (WebGL)</a> · <a href="https://github.com/livekit/client-sdk-esp32">ESP32</a> · <a href="https://github.com/livekit/client-sdk-cpp">C++</a></td></tr><tr></tr>
+<tr><td>入门应用</td><td><a href="https://github.com/livekit-examples/agent-starter-python">Python Agent</a> · <a href="https://github.com/livekit-examples/agent-starter-node">TypeScript Agent</a> · <a href="https://github.com/livekit-examples/agent-starter-react">React App</a> · <a href="https://github.com/livekit-examples/agent-starter-swift">SwiftUI App</a> · <a href="https://github.com/livekit-examples/agent-starter-android">Android App</a> · <a href="https://github.com/livekit-examples/agent-starter-flutter">Flutter App</a> · <a href="https://github.com/livekit-examples/agent-starter-react-native">React Native App</a> · <a href="https://github.com/livekit-examples/agent-starter-embed">Web Embed</a></td></tr><tr></tr>
+<tr><td>UI 组件</td><td><a href="https://github.com/livekit/components-js">React</a> · <a href="https://github.com/livekit/components-android">Android Compose</a> · <a href="https://github.com/livekit/components-swift">SwiftUI</a> · <a href="https://github.com/livekit/components-flutter">Flutter</a></td></tr><tr></tr>
+<tr><td>服务端 API</td><td><a href="https://github.com/livekit/node-sdks">Node.js</a> · <a href="https://github.com/livekit/server-sdk-go">Golang</a> · <a href="https://github.com/livekit/server-sdk-ruby">Ruby</a> · <a href="https://github.com/livekit/server-sdk-kotlin">Java/Kotlin</a> · <a href="https://github.com/livekit/python-sdks">Python</a> · <a href="https://github.com/livekit/rust-sdks">Rust</a> · <a href="https://github.com/agence104/livekit-server-sdk-php">PHP（社区）</a> · <a href="https://github.com/pabloFuente/livekit-server-sdk-dotnet">.NET（社区）</a></td></tr><tr></tr>
+<tr><td>资源</td><td><a href="https://docs.livekit.io">文档</a> · <a href="https://docs.livekit.io/mcp">文档 MCP 服务</a> · <a href="https://github.com/livekit/livekit-cli">CLI</a> · <a href="https://cloud.livekit.io">LiveKit Cloud</a></td></tr><tr></tr>
+<tr><td>LiveKit Server 开源</td><td><a href="https://github.com/livekit/livekit">LiveKit server</a> · <a href="https://github.com/livekit/egress">Egress</a> · <a href="https://github.com/livekit/ingress">Ingress</a> · <a href="https://github.com/livekit/sip">SIP</a></td></tr><tr></tr>
+<tr><td>社区</td><td><a href="https://community.livekit.io">开发者社区</a> · <a href="https://livekit.io/join-slack">Slack</a> · <a href="https://x.com/livekit">X</a> · <a href="https://www.youtube.com/@livekit_io">YouTube</a></td></tr>
 </tbody>
 </table>
 <!--END_REPO_NAV-->
